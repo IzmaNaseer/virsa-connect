@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Virsa Connect — Local Artisan Platform</title>
+
+<style>
+  *{box-sizing:padding:0}
+  html,body{height:100%}
+  body{
+    font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+    line-height:1.6;color:#222;background:#f8f7f4;
+  }
+  a{color:inherit;text-decoration:none}
+  .container{max-width:1200px;margin:0 auto;padding:0 18px}
+
+  /* NAV */
+  header{position:sticky;top:0;z-index:60;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+  nav{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;gap:12px}
+  .logo{font-weight:800;color:#0b6b63;font-size:1.1rem}
+  .nav-links{display:flex;gap:18px}
+  .nav-links a{font-weight:600;color:#444;opacity:.95}
+  .nav-links a:hover{color:#0b6b63}
+
+  /* HERO slideshow */
+  .hero{position:relative;height:78vh;min-height:520px;display:grid;place-items:center;overflow:hidden}
+  .slides{position:absolute;inset:0}
+  .slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;filter:brightness(.78);animation:fade 36s infinite}
+  .slide:nth-child(1){animation-delay:0s}
+  .slide:nth-child(2){animation-delay:6s}
+  .slide:nth-child(3){animation-delay:12s}
+  .slide:nth-child(4){animation-delay:18s}
+  .slide:nth-child(5){animation-delay:24s}
+  .slide:nth-child(6){animation-delay:30s}
+  @keyframes fade{0%{opacity:0}6%{opacity:1}16%{opacity:1}22%{opacity:0}100%{opacity:0}}
+
+  .slide--ajrak{background-image:linear-gradient(rgba(0,0,0,.34),rgba(0,0,0,.34)),url('https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Sindhi_Cap_Ajrak.jpg/250px-Sindhi_Cap_Ajrak.jpg')}
+  /* corrected: blue pottery slide uses the Multani blue-pottery image */
+  .slide--blue-pottery{background-image:linear-gradient(rgba(0,0,0,.34),rgba(0,0,0,.34)),url('https://multaniblueart.com/wp-content/uploads/2020/07/Key-Handicrafts-and-Their-Descriptions-06.jpg')}
+  /* craft show slide uses Tribune image */
+  .slide--craft-show{background-image:linear-gradient(rgba(0,0,0,.34),rgba(0,0,0,.34)),url('https://i.tribune.com.pk/media/images/931208-TheIndieartandcraftshowAugAyshaSaleemcopy-1438538136/931208-TheIndieartandcraftshowAugAyshaSaleemcopy-1438538136.jpg');background-position:center 30%}
+  .slide--wood-bowl{background-image:linear-gradient(rgba(0,0,0,.34),rgba(0,0,0,.34)),url('https://chiniotwoodcarvings.pk/wp-content/uploads/2024/11/60232c0f-8504-4cfc-85c6-96872c55409a-300x300.jpeg')}
+  .slide--ajrak-scarf{background-image:linear-gradient(rgba(0,0,0,.34),rgba(0,0,0,.34)),url('https://ajrak.pk/wp-content/themes/yootheme/cache/bc/IMG_40552-1-bc1bba65.jpeg')}
+  .slide--earrings{background-image:linear-gradient(rgba(0,0,0,.34),rgba(0,0,0,.34)),url('https://www.jewellerystore.pk/wp-content/uploads/2022/11/JSE-493.jpg');background-position:center top}
+
+  .hero-content{position:relative;z-index:2;text-align:center;color:#fff;padding:0 18px;max-width:920px}
+  .kicker{display:inline-block;background:rgba(255,255,255,.12);padding:7px 12px;border-radius:999px;margin-bottom:14px;font-weight:700;font-size:.85rem;letter-spacing:.12em}
+  .hero h1{font-size:clamp(30px,5vw,56px);line-height:1.05;margin-bottom:12px;font-weight:800;text-shadow:0 6px 20px rgba(0,0,0,.35)}
+  .hero p.sub{font-size:clamp(15px,2.4vw,20px);color:#f2f2f2;max-width:780px;margin:0 auto 22px;text-shadow:0 3px 12px rgba(0,0,0,.3)}
+  .hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:12px 22px;border-radius:999px;font-weight:700;letter-spacing:.2px;transition:transform .16s ease,box-shadow .18s;box-shadow:0 10px 26px rgba(0,0,0,.22)}
+  .btn-primary{background:#ff9a5a;color:#231b14}
+  .btn-primary:hover{transform:translateY(-3px)}
+  .btn-secondary{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.85)}
+  .btn-secondary:hover{background:rgba(255,255,255,.12);transform:translateY(-3px)}
+  .hero .wave{position:absolute;left:0;right:0;bottom:-1px;height:45px;background:linear-gradient(180deg,transparent,#f8f7f4);z-index:1}
+
+  /* Featured Crafts */
+  section{padding:72px 18px}
+  .section-title{font-size:clamp(22px,3.2vw,30px);text-align:center;color:#0b6b63;font-weight:800;margin-bottom:20px}
+  .grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.08);transition:transform .18s ease,box-shadow .18s}
+  .card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,.12)}
+  .card-img{aspect-ratio:16/10;background-size:cover;background-position:center}
+  .card-body{padding:14px 16px}
+  .tag{display:inline-block;font-size:.78rem;background:#e6f4f2;color:#0b6b63;padding:6px 12px;border-radius:999px;font-weight:700;margin-bottom:8px}
+  .card h3{margin-top:6px;font-size:1.02rem}
+
+  /* About / other sections kept same as before */
+  .about-wrap{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;margin-top:18px}
+  .about-text h3{font-size:1.8rem;color:#7b2d26;margin-bottom:10px}
+  .about-text p{color:#3f3b38}
+  .about-image{border-radius:12px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.08)}
+  .about-image img{width:100%;height:100%;object-fit:cover;display:block}
+  @media(max-width:900px){.about-wrap{grid-template-columns:1fr}.hero{height:70vh;min-height:520px}}
+
+  .steps{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+  .step{background:#fff;padding:18px;border-radius:12px;min-width:200px;box-shadow:0 8px 20px rgba(0,0,0,.06);text-align:center}
+  .step .num{width:44px;height:44px;border-radius:999px;background:#0b6b63;color:#fff;display:inline-grid;place-items:center;font-weight:800;margin-bottom:10px}
+
+  .stories-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:18px}
+  .story{background:#fff;padding:18px;border-radius:12px;box-shadow:0 10px 26px rgba(0,0,0,.06)}
+  .story p{color:#444;margin-bottom:12px}
+  .story .who{font-weight:700;color:#0b6b63;font-size:.95rem}
+
+  .join-panel{background:#fff;padding:22px;border-radius:14px;box-shadow:0 12px 36px rgba(0,0,0,.08);max-width:880px;margin:18px auto}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .form-grid input,.form-grid textarea,select{width:100%;padding:10px 12px;border-radius:8px;border:1px solid #e6e2de;background:#fcfbf9}
+  textarea{min-height:120px;resize:vertical}
+  .form-actions{text-align:center;margin-top:12px}
+  .note{font-size:.92rem;color:#6a6a64;margin-top:10px}
+  @media(max-width:700px){.form-grid{grid-template-columns:1fr}}
+
+  footer{background:#111;color:#d9d8d4;text-align:center;padding:26px 18px;margin-top:28px}
+</style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <header>
+    <nav class="container">
+      <div class="logo">Virsa Connect</div>
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#featured">Crafts</a>
+        <a href="#about">About</a>
+        <a href="#stories">Stories</a>
+        <a href="#join">Join</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section id="home" class="hero" aria-label="Hero — Trusted Hands, Timeless Crafts">
+    <div class="slides" aria-hidden="true">
+      <div class="slide slide--ajrak"></div>
+      <div class="slide slide--blue-pottery"></div> <!-- corrected slide -->
+      <div class="slide slide--craft-show"></div>  <!-- craft show (Tribune) -->
+      <div class="slide slide--wood-bowl"></div>
+      <div class="slide slide--ajrak-scarf"></div>
+      <div class="slide slide--earrings"></div>
+    </div>
+
+    <div class="hero-content container">
+      <div class="kicker">Pakistan • Handmade • Authentic</div>
+      <h1>Trusted Hands, Timeless Crafts</h1>
+      <p class="sub">Every purchase empowers artisans and preserves heritage — from Ajrak to pottery, walnut woodwork to jewelry.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#featured">Explore Crafts</a>
+        <a class="btn btn-secondary" href="#join">Join as Artisan</a>
+      </div>
+    </div>
+
+    <div class="wave" aria-hidden="true"></div>
+  </section>
+
+  <!-- FEATURED CRAFTS -->
+  <section id="featured">
+    <div class="container">
+      <h2 class="section-title">Featured Crafts</h2>
+      <div class="grid">
+        <article class="card">
+          <div class="card-img" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Sindhi_Cap_Ajrak.jpg/250px-Sindhi_Cap_Ajrak.jpg')"></div>
+          <div class="card-body"><span class="tag">Ajrak</span><h3>Sindhi Ajrak & Topi</h3></div>
+        </article>
+
+        <article class="card">
+          <!-- corrected: Blue Pottery card now uses the Multani blue-pottery image -->
+          <div class="card-img" style="background-image:url('https://multaniblueart.com/wp-content/uploads/2020/07/Key-Handicrafts-and-Their-Descriptions-06.jpg')"></div>
+          <div class="card-body"><span class="tag">Pottery</span><h3>Multani Blue Pottery</h3></div>
+        </article>
+
+        <article class="card">
+          <!-- craft-fair card uses the Tribune craft show image -->
+          <div class="card-img" style="background-image:url('https://i.tribune.com.pk/media/images/931208-TheIndieartandcraftshowAugAyshaSaleemcopy-1438538136/931208-TheIndieartandcraftshowAugAyshaSaleemcopy-1438538136.jpg')"></div>
+          <div class="card-body"><span class="tag">Handmade</span><h3>Craft Fairs & Makers</h3></div>
+        </article>
+
+        <article class="card">
+          <div class="card-img" style="background-image:url('https://chiniotwoodcarvings.pk/wp-content/uploads/2024/11/60232c0f-8504-4cfc-85c6-96872c55409a-300x300.jpeg')"></div>
+          <div class="card-body"><span class="tag">Woodwork</span><h3>Walnut Wood Bowl</h3></div>
+        </article>
+
+        <article class="card">
+          <div class="card-img" style="background-image:url('https://ajrak.pk/wp-content/themes/yootheme/cache/bc/IMG_40552-1-bc1bba65.jpeg')"></div>
+          <div class="card-body"><span class="tag">Textile</span><h3>Ajrak Scarf</h3></div>
+        </article>
+
+        <article class="card">
+          <div class="card-img" style="background-image:url('https://www.jewellerystore.pk/wp-content/uploads/2022/11/JSE-493.jpg')"></div>
+          <div class="card-body"><span class="tag">Jewelry</span><h3>Brass Hoop Earrings</h3></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">About Virsa Connect</h2>
+
+      <div class="about-wrap">
+        <div class="about-text">
+          <h3>We bridge tradition with modern markets</h3>
+          <p>
+            Virsa Connect is built to give Pakistan’s artisans fair access to buyers.
+            We remove middlemen, share artisans' stories, and ensure buyers can discover genuine, handcrafted products.
+            Our mission: preserve heritage and create sustainable livelihoods for makers across Pakistan.
+          </p>
+
+          <div style="margin-top:18px" class="steps" aria-hidden="false">
+            <div class="step">
+              <div class="num">1</div>
+              <div style="font-weight:700;margin-bottom:6px">Discover</div>
+              <div style="color:#666">Explore curated crafts & stories.</div>
+            </div>
+            <div class="step">
+              <div class="num">2</div>
+              <div style="font-weight:700;margin-bottom:6px">Connect</div>
+              <div style="color:#666">Message or place orders directly.</div>
+            </div>
+            <div class="step">
+              <div class="num">3</div>
+              <div style="font-weight:700;margin-bottom:6px">Support</div>
+              <div style="color:#666">Secure payments and fair prices.</div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="about-image">
+          <img src="https://multaniblueart.com/wp-content/uploads/2020/07/Key-Handicrafts-and-Their-Descriptions-06.jpg" alt="Artisan at work — hand dyed textile">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORIES -->
+  <section id="stories">
+    <div class="container">
+      <h2 class="section-title">Stories from Makers</h2>
+      <div class="stories-grid">
+        <div class="story">
+          <p>"Joining gave me regular orders and people who respect my craft — now my daughters can study."</p>
+          <div class="who">— Zahida, Ajrak maker</div>
+        </div>
+        <div class="story">
+          <p>"I used to sell at a local fair only; now I ship my pottery across the country."</p>
+          <div class="who">— Ali, Potter</div>
+        </div>
+        <div class="story">
+          <p>"Small sales mean big changes for my household. Virsa showed my work to collectors."</p>
+          <div class="who">— Shama, Embroiderer</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOIN -->
+  <section id="join">
+    <div class="container">
+      <h2 class="section-title">Join as an Artisan</h2>
+
+      <div class="join-panel">
+        <form action="#" method="post" class="stack">
+          <div class="form-grid">
+            <input type="text" name="name" placeholder="Your full name" required>
+            <input type="text" name="city" placeholder="City / Village" required>
+            <input type="text" name="craft" placeholder="Craft type (e.g., Ajrak, Pottery)" required>
+            <input type="tel" name="phone" placeholder="Phone / WhatsApp">
+          </div>
+
+          <div style="margin-top:12px">
+            <label style="font-weight:700;display:block;margin-bottom:6px">Short Bio / Story</label>
+            <textarea name="bio" placeholder="Tell buyers about you and your craft..."></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">Apply to Join</button>
+          </div>
+
+          <div class="note">
+            This is a demo form. In a live site we would enable image uploads, verification, and secure onboarding.
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">Contact</h2>
+      <p style="max-width:760px;margin:0 auto 12px;color:#5a5853">
+        For partnerships, media, or help with onboarding artisans, email us at <strong>hello@virsaconnect.example</strong>
+        or WhatsApp: <strong>+92 300 0000000</strong>.
+      </p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      © 2025 Virsa Connect • Made with respect for artisans • Images used for demo only
+    </div>
+  </footer>
+
+</body>
+</html>
+
